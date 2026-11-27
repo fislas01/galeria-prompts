@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galería de Prompts · Capacitación E-Learning</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tipografías Google Fonts: Inter y JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            brand: {
+              blue: '#0A49C6',
+              blueDark: '#073594',
+              blueLight: '#EBF2FF',
+              orange: '#FA6400',
+              orangeDark: '#D95600',
+              orangeLight: '#FFF2E8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Estilos base y scrollbar sutil */
+    body {
+      background-color: #F4F6FA;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+    .prompt-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .prompt-scroll::-webkit-scrollbar-track {
+      background: #F1F5F9;
+      border-radius: 9999px;
+    }
+    .prompt-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    .prompt-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    /* Animación suave para modales y notificaciones */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in {
+      animation: fadeSlideUp 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- BARRA SUPERIOR / HEADER -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        
+        <!-- Identidad y título -->
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-brand-blue flex items-center justify-center text-white shrink-0 shadow-sm relative overflow-hidden">
+            <div class="absolute -bottom-2 -right-2 w-5 h-5 rounded-full bg-brand-orange"></div>
+            <svg class="w-6 h-6 relative z-10" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+                Galería de Prompts · Capacitación
+              </h1>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-blueLight text-brand-blue">
+                E-Learning &amp; Rise
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              Biblioteca operativa para bloques HTML/CSS, personajes, guiones de avatar y relevamientos.
+            </p>
+          </div>
+        </div>
+
+        <!-- Acciones globales -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <button id="btnExport" type="button" title="Descargar copia de seguridad en JSON"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
+            <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>Exportar</span>
+          </button>
+
+          <label for="inputImport" title="Cargar archivo JSON de prompts"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
+            <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+            <span>Importar</span>
+            <input id="inputImport" type="file" accept=".json" class="hidden" />
+          </label>
+
+          <button id="btnResetDefaults" type="button" title="Restaurar prompts iniciales sin borrar tus personalizados"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:text-brand-blue hover:bg-brand-blueLight/60 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span class="hidden sm:inline">Restaurar base</span>
+          </button>
+
+          <button id="btnOpenNewModal" type="button"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-brand-orange hover:bg-brand-orangeDark shadow-sm transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+            <span>Nuevo Prompt</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- PANEL DE BÚSQUEDA Y FILTROS -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs mb-6">
+      <div class="flex flex-col md:flex-row gap-3.5">
+        <!-- Buscador en tiempo real -->
+        <div class="relative flex-1">
+          <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+          <input id="searchInput" type="text" placeholder="Buscar por título, palabra clave, Rise, avatar, acordeón, Forms..."
+            class="w-full pl-11 pr-10 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue transition" />
+          <button id="btnClearSearch" type="button" title="Limpiar búsqueda"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Filtro por IA recomendada -->
+        <div class="flex items-center gap-2 shrink-0">
+          <label for="aiFilter" class="text-xs font-semibold text-slate-500 uppercase tracking-wider whitespace-nowrap">
+            IA Sugerida:
+          </label>
+          <select id="aiFilter"
+            class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue cursor-pointer">
+            <option value="ALL">Todas las IAs</option>
+            <option value="Claude">Claude</option>
+            <option value="Gemini">Gemini</option>
+            <option value="ChatGPT">ChatGPT</option>
+            <option value="Todas">Cualquiera / Brief</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Píldoras de Categorías -->
+      <div class="mt-4 pt-3.5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div id="categoryPills" class="flex flex-wrap items-center gap-2">
+          <!-- Se renderizan dinámicamente con JS -->
+        </div>
+        <div class="text-xs text-slate-500 font-medium shrink-0">
+          Mostrando <span id="visibleCount" class="font-bold text-slate-800">0</span> de <span id="totalCount" class="font-bold text-slate-800">0</span> prompts
+        </div>
+      </div>
+    </section>
+
+    <!-- GRILLA DE TARJETAS DE PROMPTS -->
+    <section id="promptsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <!-- Tarjetas renderizadas dinámicamente -->
+    </section>
+
+    <!-- ESTADO VACÍO (cuando no hay coincidencias) -->
+    <div id="emptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center my-4">
+      <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+        </svg>
+      </div>
+      <h3 class="text-base font-bold text-slate-800">No encontramos prompts con ese filtro</h3>
+      <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">
+        Probá borrar el texto de búsqueda, cambiar de categoría o creá un nuevo prompt personalizado para esta tarea.
+      </p>
+      <button id="btnResetFilters" type="button"
+        class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-brand-blue bg-brand-blueLight hover:bg-blue-100 transition cursor-pointer">
+        Ver todos los prompts
+      </button>
+    </div>
+
+  </main>
+
+  <!-- FOOTER DISCRETO -->
+  <footer class="border-t border-slate-200 bg-white mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Guardado automático en tu navegador (localStorage). Usá <strong>Exportar</strong> para respaldar tu biblioteca.</span>
+      <span class="font-medium text-slate-600">Paleta activa: <span class="text-brand-blue font-semibold">#0A49C6</span> · <span class="text-brand-orange font-semibold">#FA6400</span></span>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: COMPLETAR VARIABLES EN VIVO ANTES DE COPIAR -->
+  <div id="variablesModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-2xl w-full max-h-[90vh] flex flex-col shadow-xl animate-in">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-orange">Asistente rápido de variables</span>
+          <h2 id="varModalTitle" class="text-lg font-bold text-slate-900 mt-0.5">Completar campos del prompt</h2>
+        </div>
+        <button type="button" onclick="closeVariablesModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 prompt-scroll">
+        <!-- Campos dinámicos detectados -->
+        <div id="varInputsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <!-- Se generan inputs por cada [VARIABLE] -->
+        </div>
+
+        <!-- Vista previa en tiempo real -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Vista previa lista para pegar en la IA
+            </label>
+            <span class="text-xs text-slate-400">Se actualiza mientras escribís</span>
+          </div>
+          <div id="varLivePreview" class="bg-slate-900 text-slate-100 font-mono text-xs sm:text-sm leading-relaxed p-4 rounded-xl whitespace-pre-wrap max-h-60 overflow-y-auto prompt-scroll"></div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-slate-100 bg-slate-50 rounded-b-2xl flex flex-wrap items-center justify-end gap-2.5">
+        <button type="button" onclick="closeVariablesModal()"
+          class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 transition cursor-pointer">
+          Cancelar
+        </button>
+        <button id="btnCopyFilledPrompt" type="button"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-brand-blue hover:bg-brand-blueDark shadow-sm transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span>Copiar prompt completado</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: CREAR O EDITAR PROMPT -->
+  <div id="editorModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <form id="promptForm" class="bg-white rounded-2xl border border-slate-200 max-w-2xl w-full max-h-[92vh] flex flex-col shadow-xl animate-in">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h2 id="editorModalTitle" class="text-lg font-bold text-slate-900">Nuevo Prompt</h2>
+        <button type="button" onclick="closeEditorModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-4 prompt-scroll">
+        <input type="hidden" id="fieldId" />
+
+        <div>
+          <label for="fieldTitle" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+            Título del prompt *
+          </label>
+          <input id="fieldTitle" type="text" required placeholder="Ej: Acordeón interactivo responsivo para Articulate Rise"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="fieldCategory" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+              Categoría *
+            </label>
+            <select id="fieldCategory" required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue">
+              <option value="HTML / CSS Rise">HTML / CSS Rise</option>
+              <option value="Imágenes y Personajes">Imágenes y Personajes</option>
+              <option value="Guiones y Video">Guiones y Video</option>
+              <option value="Evaluaciones y Consignas">Evaluaciones y Consignas</option>
+              <option value="Procesos y Relevamientos">Procesos y Relevamientos</option>
+              <option value="Contexto y Brief">Contexto y Brief</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="fieldAi" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+              IA Recomendada *
+            </label>
+            <select id="fieldAi" required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue">
+              <option value="Claude">Claude (Código / Redacción precisa)</option>
+              <option value="Gemini">Gemini (Visual / Ideas / Google)</option>
+              <option value="ChatGPT">ChatGPT (Procesos / Tablas / Forms)</option>
+              <option value="Todas">Todas (Brief transversal)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="fieldDescription" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+            Cuándo usarlo (Descripción breve) *
+          </label>
+          <input id="fieldDescription" type="text" required placeholder="Ej: Para transformar texto plano de un procedimiento en desplegables visuales dentro de Rise."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue" />
+        </div>
+
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
+            <label for="fieldPrompt" class="text-xs font-semibold uppercase tracking-wider text-slate-600">
+              Texto del Prompt *
+            </label>
+            <span class="text-xs text-brand-blue font-medium">
+              Tip: Usá <code class="bg-brand-blueLight px-1.5 py-0.5 rounded">[CORCHETES]</code> para crear campos rellenables
+            </span>
+          </div>
+          <textarea id="fieldPrompt" rows="7" required placeholder="Escribí acá el prompt completo..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono text-xs sm:text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-brand-blue"></textarea>
+        </div>
+
+        <div>
+          <label for="fieldTip" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+            Tip de validación / Quickshare (Opcional)
+          </label>
+          <input id="fieldTip" type="text" placeholder="Ej: Revisar en Quickshare vista móvil que no haya desborde horizontal."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue" />
+        </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-slate-100 bg-slate-50 rounded-b-2xl flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeEditorModal()"
+          class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 transition cursor-pointer">
+          Cancelar
+        </button>
+        <button type="submit"
+          class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-brand-orange hover:bg-brand-orangeDark shadow-sm transition cursor-pointer">
+          Guardar Prompt
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- MODAL 3: CONFIRMACIÓN PERSONALIZADA (SIN ALERT/CONFIRM NATIVOS) -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-xl animate-in">
+      <h3 id="confirmTitle" class="text-base font-bold text-slate-900">Confirmar acción</h3>
+      <p id="confirmMessage" class="text-sm text-slate-600 mt-2"></p>
+      <div class="mt-5 flex items-center justify-end gap-2.5">
+        <button id="btnConfirmCancel" type="button"
+          class="px-4 py-2 rounded-xl text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
+          Cancelar
+        </button>
+        <button id="btnConfirmOk" type="button"
+          class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-red-600 hover:bg-red-700 transition cursor-pointer">
+          Confirmar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICACIÓN FLOTANTE (TOAST) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-sm font-medium">
+      <span class="w-2.5 h-2.5 rounded-full bg-brand-orange shrink-0"></span>
+      <span id="toastMessage">Acción completada</span>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * BASE DE DATOS INICIAL DE PROMPTS
+     * Diseñada específicamente para el flujo de Capacitación E-Learning (Cetrogar / Federar).
+     */
+    const STORAGE_KEY = 'capacitacion_prompt_gallery_v1';
+
+    const DEFAULT_PROMPTS = [
+      {
+        id: 'base-1',
+        title: 'Bloque Interactivo Acordeón / Tarjetas para Articulate Rise',
+        category: 'HTML / CSS Rise',
+        ai: 'Claude',
+        description: 'Genera código HTML + CSS autocontenido, limpio y 100% responsivo para incrustar en bloques Embed/Code de Articulate Rise.',
+        prompt: `Actuá como desarrollador front-end especialista en e-learning corporativo para Articulate Rise.
+
+Necesito un componente web interactivo tipo [TIPO_COMPONENTE: acordeón desplegable / tarjetas con pestañas / pasos interactivos] sobre el tema: "[TEMA_DEL_BLOQUE]".
+
+Contenido a incluir ([CANTIDAD_DE_ITEMS] ítems):
+[PEGAR_AQUI_EL_CONTENIDO_O_PUNTOS]
+
+Requisitos técnicos y visuales obligatorios:
+1. Entregá TODO en un único bloque de código HTML + CSS (y JS puro mínimo si hace falta), listo para copiar y pegar.
+2. Usá prefijos o clases encapsuladas (ej. .rise-custom-block) para no alterar los estilos globales de Articulate Rise.
+3. Paleta corporativa: Azul principal #0A49C6, Naranja de acento #FA6400, fondos claros #FFFFFF / #F8FAFC y texto oscuro de alto contraste #0F172A.
+4. Diseño 100% responsivo (mobile-first): sin anchos fijos en píxeles que provoquen scroll horizontal en celulares, áreas táctiles cómodas y tipografía legible.
+5. Sin dependencias externas pesadas ni alertas nativas.`,
+        tip: 'Probalo siempre en Quickshare alternando vista Escritorio y Celular antes de aprobar.'
+      },
+      {
+        id: 'base-2',
+        title: 'Auditoría y Corrección Mobile-First de HTML/CSS para Rise',
+        category: 'HTML / CSS Rise',
+        ai: 'Claude',
+        description: 'Revisa un código existente que se ve mal en móvil, tiene desbordes o rompe el diseño dentro de Articulate Rise.',
+        prompt: `Revisá y corregí el siguiente código HTML/CSS que voy a incrustar en un curso de Articulate Rise.
+
+Problema que detecté o aspecto a mejorar: [DESCRIBIR_PROBLEMA: ej. se corta en celular / los botones quedan muy juntos / falta contraste].
+
+Objetivos de la corrección:
+- Eliminar cualquier desborde horizontal en pantallas de 360px a 430px (celulares).
+- Asegurar contraste accesible y mantener la paleta #0A49C6 (azul) y #FA6400 (naranja).
+- Encapsular los estilos para que no interfieran con la interfaz de Rise.
+- Devolver el código completo, limpio y listo para reemplazar, más un breve resumen de 3 puntos con lo que corregiste.
+
+Código a revisar:
+[PEGAR_CODIGO_AQUI]`,
+        tip: 'Ideal cuando un bloque se ve bien en PC pero se desacomoda en la vista móvil de Quickshare.'
+      },
+      {
+        id: 'base-3',
+        title: 'Portada de Curso con Personaje y Espacio Central Libre',
+        category: 'Imágenes y Personajes',
+        ai: 'Gemini',
+        description: 'Crea prompts visuales para portadas de cursos corporativos con personajes de sucursal o administración y zona limpia para título.',
+        prompt: `Generá una ilustración corporativa moderna y limpia en formato horizontal (16:9) para la portada de un curso e-learning de capacitación interna.
+
+Escena y personaje:
+- Personaje principal: [PERFIL_PERSONAJE: asesor comercial de sucursal / responsable de tienda / administrativo de oficina / gerente], con actitud amable, profesional y cercana, vestimenta prolija acorde al rol.
+- Entorno: [ENTORNO: salón comercial moderno y luminoso / oficina administrativa ordenada / espacio de trabajo retail], sutilmente desenfocado en segundo plano.
+
+Composición e identidad visual (MUY IMPORTANTE):
+- Ubicá al personaje hacia el tercio [UBICACION: derecho / izquierdo] de la imagen.
+- Dejá un amplio espacio limpio, despejado y de bajo ruido visual en el centro y lado opuesto para superponer el título del curso.
+- Integrá sutilmente acentos de color Azul (#0A49C6) y Naranja (#FA6400) en elementos del entorno o detalles visuales, manteniendo una estética luminosa, profesional y actual.
+- Sin texto, letras ni logotipos inventados dentro de la imagen.`,
+        tip: 'Pedí explícitamente "sin texto dentro de la imagen" para evitar palabras deformadas al poner el título en Rise.'
+      },
+      {
+        id: 'base-4',
+        title: 'Adaptación de Personaje entre Roles (Consistencia Visual)',
+        category: 'Imágenes y Personajes',
+        ai: 'Gemini',
+        description: 'Mantiene el estilo gráfico de los personajes de la marca adaptándolos a una nueva situación o puesto.',
+        prompt: `Necesito redactar un prompt de generación/edición de imagen para mantener la coherencia visual de nuestros personajes de capacitación corporativa.
+
+Datos de la nueva pieza:
+- Estilo base: Ilustración vectorial/semi-realista corporativa limpia, iluminación suave, trazos definidos, paleta de apoyo en Azul #0A49C6 y Naranja #FA6400.
+- Nuevo rol o perfil a representar: [NUEVO_ROL: ej. Responsable de Sucursal / Cajero / Logística].
+- Acción o gesto que debe realizar: [ACCION_O_GESTO: ej. explicando un indicador en tablet / recibiendo a un cliente / revisando una planilla].
+- Encuadre: [ENCUADRE: plano medio / cuerpo entero sobre fondo neutro claro].
+
+Entregame:
+1. El prompt listo en español e inglés para generar la imagen.
+2. Tres claves de consistencia (vestimenta, paleta y expresión) para que parezca parte de la misma familia gráfica.`,
+        tip: 'Si subís una imagen de referencia junto con este prompt en Gemini, la consistencia mejora muchísimo.'
+      },
+      {
+        id: 'base-5',
+        title: 'Guion Natural para Avatar IA (HeyGen) — Apertura o Cierre',
+        category: 'Guiones y Video',
+        ai: 'Claude',
+        description: 'Redacta guiones fluidos, naturales y sin tono robótico para videos breves con avatares en cursos internos.',
+        prompt: `Actuá como guionista de capacitación corporativa. Redactá un guion para un video breve con avatar digital (tipo HeyGen) dirigido a [PUBLICO_OBJETIVO: colaboradores de sucursal / mandos medios / personal administrativo].
+
+Datos del video:
+- Momento del curso: [MOMENTO: bienvenida e introducción / transición de módulo / cierre y llamado a la acción].
+- Tema del curso: "[NOMBRE_DEL_CURSO]".
+- Duración estimada: [DURACION: 45 segundos / 60 segundos / 90 segundos].
+- Ideas clave que no pueden faltar: [PUNTOS_CLAVE].
+
+Pautas de escritura para avatar:
+- Lenguaje cercano, profesional y natural (español rioplatense neutro, sin exagerar modismos ni sonar acartonado).
+- Oraciones cortas y rítmicas, fáciles de locutar por una voz sintética.
+- Indicá entre corchetes las pausas breves [pausa] y palabras a enfatizar.
+- Cerrá con una invitación concreta a continuar con la actividad del curso.`,
+        tip: 'Evitá siglas difíciles o números largos sin escribir cómo se pronuncian para que el avatar los lea bien.'
+      },
+      {
+        id: 'base-6',
+        title: 'Redacción y Depuración de Evaluaciones sin Ambigüedad',
+        category: 'Evaluaciones y Consignas',
+        ai: 'Claude',
+        description: 'Crea o audita preguntas multiple-choice para verificar comprensión real sin trampas ni respuestas obvias.',
+        prompt: `Actuá como especialista en evaluación del aprendizaje corporativo.
+
+Necesito que [TAREA: redactes desde cero / audites y mejores] [CANTIDAD] preguntas de opción múltiple (4 opciones, 1 correcta) para evaluar el tema: "[TEMA_A_EVALUAR]".
+
+Perfil de los participantes: [PERFIL_PARTICIPANTES].
+Contenido de referencia:
+[PEGAR_CONTENIDO_DEL_MODULO]
+
+Reglas estrictas de calidad psicométrica:
+1. Cero ambigüedades: cada pregunta debe tener una única respuesta indiscutiblemente correcta según el contenido.
+2. Prohibido usar dobles negaciones o consignas capciosas ("¿Cuál NO es incorrecta...?").
+3. Todas las opciones deben tener extensión y estructura gramatical similar (que la correcta no sea la más larga ni la más detallada).
+4. Incluí distractores plausibles basados en errores frecuentes del puesto.
+5. Agregá debajo de cada pregunta un breve feedback de retroalimentación (qué reforzar si se equivoca).`,
+        tip: 'Usalo antes de cargar el Quiz final en Articulate Rise para asegurar preguntas justas y claras.'
+      },
+      {
+        id: 'base-7',
+        title: 'Cuestionario de Relevamiento para Área Solicitante (Forms)',
+        category: 'Procesos y Relevamientos',
+        ai: 'ChatGPT',
+        description: 'Arma las preguntas exactas para enviar por Microsoft Forms a un área interna que pide desarrollar una capacitación.',
+        prompt: `Necesito armar un formulario de relevamiento inicial (para cargar en Microsoft Forms) dirigido a un área interna que nos solicita crear una capacitación sobre: "[TEMA_O_AREA_SOLICITANTE]".
+
+El objetivo es levantar toda la información necesaria antes de diseñar el curso en Articulate Rise, evitando idas y vueltas innecesarias.
+
+Estructurá el cuestionario en secciones claras (máximo 12 a 15 preguntas en total), indicando para cada pregunta:
+- Texto exacto de la pregunta.
+- Tipo de campo sugerido en Microsoft Forms (Texto corto, Texto largo, Opción única, Opción múltiple, Fecha).
+- Si debe ser obligatoria u opcional.
+
+Asegurate de relevar: necesidad real / problema operativo que origina el pedido, público destinatario (sucursales, mandos, admin), objetivos observables, referente técnico que valida contenido, materiales existentes y fecha objetivo de lanzamiento.`,
+        tip: 'Podés pedirle luego que lo pase a formato tabla para copiar y pegar rápido en Forms.'
+      },
+      {
+        id: 'base-8',
+        title: 'Análisis Ejecutivo de Encuestas y Resultados de Capacitación',
+        category: 'Procesos y Relevamientos',
+        ai: 'ChatGPT',
+        description: 'Transforma respuestas abiertas y métricas de encuestas post-curso en un informe accionable y claro.',
+        prompt: `Analizá los siguientes resultados de encuesta de satisfacción / impacto correspondientes al curso "[NOMBRE_DEL_CURSO]" (público: [PUBLICO]).
+
+Datos y comentarios recolectados:
+[PEGAR_DATOS_O_COMENTARIOS]
+
+Entregame un informe ejecutivo estructurado en 4 bloques:
+1. Resumen general (3 a 4 líneas con el diagnóstico principal).
+2. Principales fortalezas destacadas por los participantes (con frecuencia o patrones).
+3. Puntos de fricción u oportunidades de mejora (separando problemas de contenido, duración, interfaz/Rise o aplicabilidad al puesto).
+4. Plan de acción sugerido: 3 mejoras concretas y priorizadas para la próxima edición del curso.`,
+        tip: 'Anonimizá nombres propios antes de pegar comentarios abiertos de encuestas.'
+      },
+      {
+        id: 'base-9',
+        title: 'Brief Maestro de Contexto (Para Iniciar un Chat Nuevo)',
+        category: 'Contexto y Brief',
+        ai: 'Todas',
+        description: 'Pone en contexto inmediato a Gemini, ChatGPT o Claude cuando abrís una sesión nueva desde cero.',
+        prompt: `Contexto de trabajo:
+Trabajo en el área de Capacitación en el sector retail/corporativo. Diseño y desarrollo cursos e-learning orientados a perfiles operativos de sucursal, mandos/referentes (Responsables y Gerentes) y personal administrativo.
+
+Mis herramientas y salidas habituales:
+- Plataforma principal: Articulate Rise (con revisión en Quickshare para escritorio y celular).
+- Código embebido: Bloques HTML + CSS autocontenidos, limpios y 100% responsivos (mobile-first, sin desbordes horizontales ni interferencia con estilos externos).
+- Recursos visuales y guiones: Guiones naturales para videos/avatares (HeyGen) y portadas limpias con espacio libre central para títulos.
+- Gestión: Fichas de cursos, relevamientos en Microsoft Forms y análisis de resultados.
+
+Identidad visual y estilo:
+- Colores de marca: Azul #0A49C6 y Naranja #FA6400.
+- Priorizo diseños interactivos, dinámicos y visuales por sobre textos planos largos, y redacción clara sin ambigüedades.
+
+Confirmá que entendiste el contexto y aguardá mi primer pedido.`,
+        tip: 'Ideal si estás usando una cuenta sin instrucciones personalizadas o compartiendo sesión.'
+      }
+    ];
+
+    /**
+     * ESTADO DE LA APLICACIÓN
+     */
+    let prompts = [];
+    let activeCategory = 'ALL';
+    let activeAi = 'ALL';
+    let searchQuery = '';
+    let currentVarPrompt = null;
+    let confirmCallback = null;
+
+    const CATEGORIES = [
+      'HTML / CSS Rise',
+      'Imágenes y Personajes',
+      'Guiones y Video',
+      'Evaluaciones y Consignas',
+      'Procesos y Relevamientos',
+      'Contexto y Brief'
+    ];
+
+    // Estilos por categoría para etiquetas visuales limpias
+    const CATEGORY_STYLES = {
+      'HTML / CSS Rise': 'bg-blue-50 text-brand-blue border-blue-200',
+      'Imágenes y Personajes': 'bg-orange-50 text-brand-orange border-orange-200',
+      'Guiones y Video': 'bg-purple-50 text-purple-700 border-purple-200',
+      'Evaluaciones y Consignas': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+      'Procesos y Relevamientos': 'bg-amber-50 text-amber-800 border-amber-200',
+      'Contexto y Brief': 'bg-slate-100 text-slate-700 border-slate-300'
+    };
+
+    const AI_STYLES = {
+      'Claude': 'bg-amber-100/80 text-amber-900',
+      'Gemini': 'bg-sky-100/80 text-sky-900',
+      'ChatGPT': 'bg-teal-100/80 text-teal-900',
+      'Todas': 'bg-slate-200/80 text-slate-800'
+    };
+
+    /**
+     * INICIALIZACIÓN Y PERSISTENCIA
+     */
+    function loadPrompts() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            prompts = parsed;
+            return;
+          }
+        }
+      } catch (e) {
+        console.error('Error leyendo localStorage:', e);
+      }
+      prompts = JSON.parse(JSON.stringify(DEFAULT_PROMPTS));
+      savePrompts();
+    }
+
+    function savePrompts() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(prompts));
+      } catch (e) {
+        showToast('No se pudo guardar en el navegador (espacio lleno).');
+      }
+    }
+
+    /**
+     * UTILIDADES DE TEXTO Y VARIABLES
+     */
+    function extractVariables(text) {
+      const regex = /\[([^\[\]\n]{2,60})\]/g;
+      const found = [];
+      let match;
+      while ((match = regex.exec(text)) !== null) {
+        const token = match[0]; // Ej: [TEMA_DEL_BLOQUE]
+        if (!found.includes(token)) {
+          found.push(token);
+        }
+      }
+      return found;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Resalta las variables [ENTRE_CORCHETES] dentro de la vista previa de la tarjeta
+    function highlightVariables(promptText) {
+      const escaped = escapeHtml(promptText);
+      return escaped.replace(
+        /\[([^\[\]\n]{2,60})\]/g,
+        '<span class="inline-block bg-orange-500/20 text-orange-300 border border-orange-400/30 rounded px-1 font-semibold">[$1]</span>'
+      );
+    }
+
+    function copyTextToClipboard(text, successMsg = '¡Prompt copiado al portapapeles!') {
+      // Método compatible con entornos embebidos e iframes
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.top = '-9999px';
+      textarea.style.left = '-9999px';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        const ok = document.execCommand('copy');
+        if (ok) {
+          showToast(successMsg);
+        } else if (navigator.clipboard) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg));
+        }
+      } catch (err) {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg));
+        }
+      }
+      document.body.removeChild(textarea);
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    /**
+     * RENDERIZADO DE FILTROS Y GRILLA
+     */
+    function renderCategoryPills() {
+      const container = document.getElementById('categoryPills');
+      const allCount = prompts.length;
+
+      let html = `
+        <button type="button" onclick="setCategory('ALL')"
+          class="px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
+            activeCategory === 'ALL'
+              ? 'bg-brand-blue text-white shadow-xs'
+              : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+          }">
+          Todos (${allCount})
+        </button>
+      `;
+
+      CATEGORIES.forEach(cat => {
+        const count = prompts.filter(p => p.category === cat).length;
+        const isActive = activeCategory === cat;
+        html += `
+          <button type="button" onclick="setCategory('${escapeHtml(cat)}')"
+            class="px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
+              isActive
+                ? 'bg-brand-blue text-white shadow-xs'
+                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+            }">
+            ${escapeHtml(cat)} (${count})
+          </button>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function getFilteredPrompts() {
+      return prompts.filter(p => {
+        const matchesCat = activeCategory === 'ALL' || p.category === activeCategory;
+        const matchesAi = activeAi === 'ALL' || p.ai === activeAi;
+        const q = searchQuery.trim().toLowerCase();
+        const matchesQuery =
+          !q ||
+          p.title.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.prompt.toLowerCase().includes(q) ||
+          (p.tip && p.tip.toLowerCase().includes(q));
+        return matchesCat && matchesAi && matchesQuery;
+      });
+    }
+
+    function renderGrid() {
+      renderCategoryPills();
+      const filtered = getFilteredPrompts();
+      const grid = document.getElementById('promptsGrid');
+      const emptyState = document.getElementById('emptyState');
+
+      document.getElementById('totalCount').textContent = prompts.length;
+      document.getElementById('visibleCount').textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(item => {
+        const vars = extractVariables(item.prompt);
+        const catStyle = CATEGORY_STYLES[item.category] || 'bg-slate-100 text-slate-700 border-slate-200';
+        const aiStyle = AI_STYLES[item.ai] || 'bg-slate-100 text-slate-700';
+
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 hover:border-slate-300 shadow-xs hover:shadow-md transition-all flex flex-col justify-between overflow-hidden">
+            <div class="p-5">
+              <!-- Cabecera de tarjeta: Etiquetas + Editar/Eliminar -->
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-semibold border ${catStyle}">
+                    ${escapeHtml(item.category)}
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-semibold ${aiStyle}">
+                    IA: ${escapeHtml(item.ai)}
+                  </span>
+                  ${vars.length > 0 ? `
+                    <span class="px-2 py-1 rounded-lg text-xs font-medium bg-orange-50 text-brand-orange">
+                      ${vars.length} ${vars.length === 1 ? 'variable' : 'variables'}
+                    </span>
+                  ` : ''}
+                </div>
+
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" onclick="openEditModal('${escapeHtml(item.id)}')" title="Editar prompt"
+                    class="p-1.5 rounded-lg text-slate-400 hover:text-brand-blue hover:bg-brand-blueLight transition cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z" />
+                    </svg>
+                  </button>
+                  <button type="button" onclick="requestDeletePrompt('${escapeHtml(item.id)}')" title="Eliminar prompt"
+                    class="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Título y descripción -->
+              <h2 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                ${escapeHtml(item.title)}
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                ${escapeHtml(item.description)}
+              </p>
+
+              <!-- Caja de código/prompt con resaltado de variables -->
+              <div class="mt-4 bg-slate-900 rounded-xl p-3.5 relative group">
+                <pre class="font-mono text-xs text-slate-200 leading-relaxed whitespace-pre-wrap max-h-44 overflow-y-auto prompt-scroll">${highlightVariables(item.prompt)}</pre>
+              </div>
+
+              <!-- Tip de validación -->
+              ${item.tip ? `
+                <div class="mt-3.5 flex items-start gap-2 text-xs text-slate-600 bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2">
+                  <svg class="w-4 h-4 text-brand-orange shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" />
+                  </svg>
+                  <span><strong class="text-slate-800">Tip:</strong> ${escapeHtml(item.tip)}</span>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Barra inferior de acciones de copiado -->
+            <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+              ${vars.length > 0 ? `
+                <button type="button" onclick="openVariablesModal('${escapeHtml(item.id)}')"
+                  class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-brand-orange bg-brand-orangeLight hover:bg-orange-100 border border-orange-200/70 transition cursor-pointer flex-1 sm:flex-initial">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                  </svg>
+                  <span>Rellenar variables (${vars.length})</span>
+                </button>
+              ` : '<span></span>'}
+
+              <button type="button" onclick="copyRawPrompt('${escapeHtml(item.id)}')"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-brand-blue hover:bg-brand-blueDark shadow-xs transition cursor-pointer flex-1 sm:flex-initial">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copiar directo</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /**
+     * CONTROLADORES DE FILTROS
+     */
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderGrid();
+    }
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      const clearBtn = document.getElementById('btnClearSearch');
+      clearBtn.classList.toggle('hidden', !searchQuery);
+      renderGrid();
+    });
+
+    document.getElementById('btnClearSearch').addEventListener('click', () => {
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('btnClearSearch').classList.add('hidden');
+      renderGrid();
+    });
+
+    document.getElementById('aiFilter').addEventListener('change', (e) => {
+      activeAi = e.target.value;
+      renderGrid();
+    });
+
+    document.getElementById('btnResetFilters').addEventListener('click', () => {
+      activeCategory = 'ALL';
+      activeAi = 'ALL';
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('aiFilter').value = 'ALL';
+      document.getElementById('btnClearSearch').classList.add('hidden');
+      renderGrid();
+    });
+
+    /**
+     * COPIADO DIRECTO Y MODAL DE VARIABLES EN VIVO
+     */
+    function copyRawPrompt(id) {
+      const item = prompts.find(p => p.id === id);
+      if (!item) return;
+      copyTextToClipboard(item.prompt, `Copiado: "${item.title}"`);
+    }
+
+    function openVariablesModal(id) {
+      const item = prompts.find(p => p.id === id);
+      if (!item) return;
+
+      currentVarPrompt = item;
+      document.getElementById('varModalTitle').textContent = item.title;
+
+      const vars = extractVariables(item.prompt);
+      const container = document.getElementById('varInputsContainer');
+
+      container.innerHTML = vars.map((token, idx) => {
+        // Limpia corchetes y separa sugerencias si existen (ej: [PERFIL: asesor / gerente])
+        const clean = token.slice(1, -1);
+        const parts = clean.split(':');
+        const label = parts[0].replace(/_/g, ' ');
+        const placeholder = parts[1] ? `Ej: ${parts[1].trim()}` : `Completar ${label.toLowerCase()}...`;
+
+        return `
+          <div class="${vars.length === 1 ? 'sm:col-span-2' : ''}">
+            <label for="var-input-${idx}" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+              ${escapeHtml(label)}
+            </label>
+            <input id="var-input-${idx}" data-token="${escapeHtml(token)}" type="text"
+              placeholder="${escapeHtml(placeholder)}"
+              oninput="updateLiveVariablePreview()"
+              class="var-field w-full px-3 py-2 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-brand-orange" />
+          </div>
+        `;
+      }).join('');
+
+      updateLiveVariablePreview();
+      document.getElementById('variablesModal').classList.remove('hidden');
+
+      // Foco automático en el primer campo
+      setTimeout(() => {
+        const firstInput = document.getElementById('var-input-0');
+        if (firstInput) firstInput.focus();
+      }, 60);
+    }
+
+    function updateLiveVariablePreview() {
+      if (!currentVarPrompt) return;
+      let filledText = currentVarPrompt.prompt;
+      const inputs = document.querySelectorAll('.var-field');
+
+      inputs.forEach(input => {
+        const token = input.getAttribute('data-token');
+        const val = input.value.trim();
+        if (val) {
+          // Reemplaza todas las apariciones exactas de esa variable
+          filledText = filledText.split(token).join(val);
+        }
+      });
+
+      document.getElementById('varLivePreview').textContent = filledText;
+    }
+
+    function closeVariablesModal() {
+      document.getElementById('variablesModal').classList.add('hidden');
+      currentVarPrompt = null;
+    }
+
+    document.getElementById('btnCopyFilledPrompt').addEventListener('click', () => {
+      const previewText = document.getElementById('varLivePreview').textContent;
+      copyTextToClipboard(previewText, '¡Prompt personalizado copiado!');
+      closeVariablesModal();
+    });
+
+    /**
+     * CREAR, EDITAR Y ELIMINAR PROMPTS
+     */
+    document.getElementById('btnOpenNewModal').addEventListener('click', () => {
+      document.getElementById('editorModalTitle').textContent = 'Nuevo Prompt';
+      document.getElementById('fieldId').value = '';
+      document.getElementById('fieldTitle').value = '';
+      document.getElementById('fieldCategory').value = activeCategory !== 'ALL' ? activeCategory : 'HTML / CSS Rise';
+      document.getElementById('fieldAi').value = 'Claude';
+      document.getElementById('fieldDescription').value = '';
+      document.getElementById('fieldPrompt').value = '';
+      document.getElementById('fieldTip').value = '';
+      document.getElementById('editorModal').classList.remove('hidden');
+    });
+
+    function openEditModal(id) {
+      const item = prompts.find(p => p.id === id);
+      if (!item) return;
+
+      document.getElementById('editorModalTitle').textContent = 'Editar Prompt';
+      document.getElementById('fieldId').value = item.id;
+      document.getElementById('fieldTitle').value = item.title;
+      document.getElementById('fieldCategory').value = item.category;
+      document.getElementById('fieldAi').value = item.ai;
+      document.getElementById('fieldDescription').value = item.description;
+      document.getElementById('fieldPrompt').value = item.prompt;
+      document.getElementById('fieldTip').value = item.tip || '';
+      document.getElementById('editorModal').classList.remove('hidden');
+    }
+
+    function closeEditorModal() {
+      document.getElementById('editorModal').classList.add('hidden');
+    }
+
+    document.getElementById('promptForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const id = document.getElementById('fieldId').value;
+      const newPromptData = {
+        id: id || 'custom-' + Date.now(),
+        title: document.getElementById('fieldTitle').value.trim(),
+        category: document.getElementById('fieldCategory').value,
+        ai: document.getElementById('fieldAi').value,
+        description: document.getElementById('fieldDescription').value.trim(),
+        prompt: document.getElementById('fieldPrompt').value.trim(),
+        tip: document.getElementById('fieldTip').value.trim()
+      };
+
+      if (id) {
+        const index = prompts.findIndex(p => p.id === id);
+        if (index !== -1) {
+          prompts[index] = newPromptData;
+          showToast('Prompt actualizado correctamente');
+        }
+      } else {
+        prompts.unshift(newPromptData);
+        showToast('Nuevo prompt guardado en tu galería');
+      }
+
+      savePrompts();
+      closeEditorModal();
+      renderGrid();
+    });
+
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      confirmCallback = onConfirm;
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirmModal').classList.add('hidden');
+      confirmCallback = null;
+    }
+
+    document.getElementById('btnConfirmCancel').addEventListener('click', closeConfirmModal);
+    document.getElementById('btnConfirmOk').addEventListener('click', () => {
+      if (typeof confirmCallback === 'function') {
+        confirmCallback();
+      }
+      closeConfirmModal();
+    });
+
+    function requestDeletePrompt(id) {
+      const item = prompts.find(p => p.id === id);
+      if (!item) return;
+
+      openConfirmModal(
+        'Eliminar prompt',
+        `¿Seguro que querés eliminar "${item.title}" de tu galería?`,
+        () => {
+          prompts = prompts.filter(p => p.id !== id);
+          savePrompts();
+          renderGrid();
+          showToast('Prompt eliminado');
+        }
+      );
+    }
+
+    /**
+     * EXPORTAR, IMPORTAR Y RESTAURAR BASE
+     */
+    document.getElementById('btnExport').addEventListener('click', () => {
+      const dataStr = JSON.stringify(prompts, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateStr = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `galeria-prompts-capacitacion-${dateStr}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Archivo JSON descargado');
+    });
+
+    document.getElementById('inputImport').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        try {
+          const imported = JSON.parse(event.target.result);
+          if (!Array.isArray(imported)) {
+            showToast('El archivo JSON no tiene un formato válido.');
+            return;
+          }
+          // Fusiona evitando duplicados por ID
+          const existingIds = new Set(prompts.map(p => p.id));
+          let addedCount = 0;
+          imported.forEach(item => {
+            if (item && item.title && item.prompt) {
+              if (!item.id || existingIds.has(item.id)) {
+                item.id = 'imp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+              }
+              prompts.unshift(item);
+              addedCount++;
+            }
+          });
+          savePrompts();
+          renderGrid();
+          showToast(`Se importaron ${addedCount} prompts correctamente`);
+        } catch (err) {
+          showToast('Error al leer el archivo JSON');
+        }
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('btnResetDefaults').addEventListener('click', () => {
+      openConfirmModal(
+        'Restaurar prompts base',
+        'Se volverán a agregar los 9 prompts iniciales de Capacitación si alguno fue borrado o modificado, conservando tus prompts personalizados.',
+        () => {
+          const customOnes = prompts.filter(p => !p.id.startsWith('base-'));
+          prompts = [...customOnes, ...JSON.parse(JSON.stringify(DEFAULT_PROMPTS))];
+          savePrompts();
+          renderGrid();
+          showToast('Prompts base restaurados');
+        }
+      );
+    });
+
+    // Cerrar modales con tecla Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeVariablesModal();
+        closeEditorModal();
+        closeConfirmModal();
+      }
+    });
+
+    // Arranque inicial
+    loadPrompts();
+    renderGrid();
+  </script>
+</body>
+</html>
